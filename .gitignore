@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit .env)
+# Where: project root (sherwood-slack/.env), same folder as package.json
+# How: copy .env.example to .env, then replace the placeholder values with your real tokens.
+# Format: one per line, no quotes — e.g. SLACK_BOT_TOKEN=xoxb-your-token-here
+# Required keys: SLACK_BOT_TOKEN, SLACK_APP_TOKEN (optional: OPENAI_API_KEY)
+.env
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
