@@ -1,3 +1,4 @@
+// Sherwood: standalone Slack app (Socket Mode). Its own app — not part of another product.
 import dotenv from "dotenv";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -34,18 +35,14 @@ if (botToken === "xoxb-your-bot-token-here" || appToken === "xapp-your-app-token
   process.exit(1);
 }
 
-// Verify bot token before starting (catches invalid_auth early with a clear message)
+// Verify bot token before starting
 const web = new WebClient(botToken);
 try {
   const auth = await web.auth.test();
   console.log("Bot token OK:", auth.user ?? auth.bot_id);
 } catch (err) {
   if (err.data?.error === "invalid_auth") {
-    const len = botToken.length;
-    const start = botToken.slice(0, 12);
-    const end = botToken.slice(-4);
     console.error("SLACK_BOT_TOKEN was rejected by Slack (invalid_auth).");
-    console.error(`→ Token in .env: length ${len}, starts "${start}...", ends "...${end}". Compare with Slack (no extra spaces/newlines).`);
     console.error("→ Get a fresh token: Slack app → OAuth & Permissions → Bot User OAuth Token");
     console.error("→ Reinstall the app to your workspace if you changed scopes, then copy the new token into .env");
   } else {
@@ -61,17 +58,15 @@ const app = new App({
   appToken: appToken,
 });
 
-app.event("message", async ({ event, client }) => {
-  if (event.subtype) return;              // ignore bot messages, edits, etc
-  if (event.channel_type !== "im") return;
-
+app.event("app_mention", async ({ event, client }) => {
   await client.chat.postMessage({
     channel: event.channel,
-    text: `You said: ${event.text}`,
+    thread_ts: event.thread_ts || event.ts,
+    text: "✅ I can hear Slack events.",
   });
 });
 
 (async () => {
   await app.start();
-  console.log("⚡️ Bot is running");
+  console.log("⚡️ Sherwood Slack app running (Socket Mode)");
 })();

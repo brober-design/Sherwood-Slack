@@ -5,7 +5,7 @@ node_modules/
 # Where: project root (sherwood-slack/.env), same folder as package.json
 # How: copy .env.example to .env, then replace the placeholder values with your real tokens.
 # Format: one per line, no quotes — e.g. SLACK_BOT_TOKEN=xoxb-your-token-here
-# Required keys: SLACK_BOT_TOKEN, SLACK_APP_TOKEN (optional: OPENAI_API_KEY)
+# Required keys: SLACK_BOT_TOKEN, SLACK_APP_TOKEN
 .env
 
 # Build output

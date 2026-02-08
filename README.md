@@ -1,6 +1,6 @@
 # Sherwood Slack Bot
 
-A direct and factual Slack bot powered by OpenAI that responds to mentions and can extract brand colors from uploaded PDF decks.
+Sherwood is **its own separate Slack app** — a standalone bot (not part of another product). It’s powered by OpenAI and responds to @mentions in Slack.
 
 ## Features
 
@@ -23,11 +23,13 @@ A direct and factual Slack bot powered by OpenAI that responds to mentions and c
 npm install
 ```
 
-### 2. Configure Slack App
+### 2. Configure the Slack App (Sherwood only)
+
+Create one Slack app just for Sherwood; it doesn’t share an app with anything else.
 
 1. Go to [api.slack.com/apps](https://api.slack.com/apps)
-2. Click "Create New App" → "From scratch"
-3. Name it "Sherwood" and select your workspace
+2. Click **Create New App** → **From scratch**
+3. Name it **Sherwood** and select your workspace
 4. Navigate to **Socket Mode** and enable it
 5. Generate an App-Level Token with `connections:write` scope (this is your `SLACK_APP_TOKEN`)
 6. Navigate to **OAuth & Permissions**:
@@ -81,13 +83,15 @@ The bot will respond directly and factually, asking clarifying questions if need
 
 ```
 sherwood-slack/
-├── index.ts           # Main application file
-├── package.json       # Dependencies and scripts
-├── tsconfig.json      # TypeScript configuration
-├── .env              # Environment variables (not in git)
-├── .env.example      # Example environment variables
-├── .gitignore        # Git ignore rules
-└── README.md         # This file
+├── index.js                  # Main app (Socket Mode + OpenAI)
+├── scripts/
+│   └── check-slack-setup.js  # npm run check
+├── package.json
+├── tsconfig.json
+├── .env                      # Your tokens (not in git)
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ## Troubleshooting
